@@ -1,0 +1,24 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15
+          install-only: true
+      - name: config verify
+        run: golangci-lint config verify --config .golangci.yml
