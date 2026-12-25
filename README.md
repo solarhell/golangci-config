@@ -62,6 +62,7 @@ depguard 按前缀匹配，`encoding/json$` 必须带 `$`，否则会连 v2 和 
 - `gosec` 全开（含 G115 整数转换溢出）。
 - `nolintlint`：`//nolint` 必须指明 linter 并写原因。
 - 全局禁 `print`/`println`/`fmt.Print*`（`cmd/`、`tools/` 除外）。
+- `encoding/json/v2` 与 `encoding/json/jsontext` 严格契约：通过 `forbidigo` 全局禁止 5 个宽松解析选项（`MatchCaseInsensitiveNames`、`StringifyNumbers`、`OmitZeroStructFields`、`AllowDuplicateNames`、`AllowInvalidUTF8`）与 4 个 v1 序列化兼容选项（`FormatNilMapAsNull`、`FormatNilSliceAsNull`、`EscapeForHTML`、`EscapeForJS`）。
 
 **与 maratori 的差异**
 
